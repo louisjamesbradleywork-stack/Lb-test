@@ -115,7 +115,11 @@ function renderVisit() {
   const tel = CONFIG.phone.replace(/[^\d+]/g, "");
   $("#contact").innerHTML =
     `<a href="tel:${tel}">${esc(CONFIG.phone)}</a><br><a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>`;
-  $("#map").src = `https://www.google.com/maps?q=${encodeURIComponent(CONFIG.mapQuery)}&output=embed`;
+  const q = encodeURIComponent(CONFIG.mapQuery);
+  const map = $("#map");
+  if (map) map.src = `https://www.google.com/maps?q=${q}&output=embed`;
+  const dir = $("#directions");
+  if (dir) dir.href = `https://www.google.com/maps/dir/?api=1&destination=${q}`;
 
   const today = dublinNow().day;
   const order = [1, 2, 3, 4, 5, 6, 0];
@@ -296,13 +300,14 @@ async function onSubmit(e) {
     return;
   }
 
-  if (CONFIG.whatsapp) {
-    window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-    showMsg("Opening WhatsApp — just hit send to confirm your request.", "ok");
-  } else {
-    location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Booking request")}&body=${encodeURIComponent(text)}`;
-    showMsg("Opening your email app — just hit send.", "ok");
-  }
+  const href = CONFIG.whatsapp
+    ? `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`
+    : `mailto:${CONFIG.email}?subject=${encodeURIComponent("Booking request")}&body=${encodeURIComponent(text)}`;
+  const label = CONFIG.whatsapp ? "Send on WhatsApp" : "Send by email";
+  const m = $("#form-msg");
+  m.className = "form__msg ok";
+  m.innerHTML = `Your request is ready. Tap below to send it to the shop.<br>` +
+    `<a class="btn btn--red" style="margin-top:.8rem" href="${esc(href)}" target="_blank" rel="noopener">${label}</a>`;
 }
 
 /* ==========================================================================

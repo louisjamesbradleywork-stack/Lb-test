@@ -1,4 +1,5 @@
 :root {
+  color-scheme: dark;
   --black: #000;
   --ink: #0b0b0c;
   --panel: #141416;
@@ -56,7 +57,7 @@ p { margin: 0 0 1em; }
 .announce { background: var(--red); color: #fff; text-align: center; font-size: .85rem; font-weight: 600; padding: .5em 1em; }
 
 /* Nav */
-.nav { position: sticky; top: 0; z-index: 50; background: rgba(0,0,0,.82); backdrop-filter: blur(10px); border-bottom: 1px solid #1a1a1c; }
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: rgba(0,0,0,.82); backdrop-filter: blur(10px); border-bottom: 1px solid #1a1a1c; }
 .nav__inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
 .nav__brand img { height: 44px; width: auto; }
 .nav__menu { display: flex; align-items: center; gap: 1.6rem; }
@@ -181,10 +182,13 @@ address { font-style: normal; font-size: 1.05rem; color: #fff; margin-bottom: 1r
 .footer__inner img { margin: 0 auto 1rem; height: 56px; width: auto; }
 
 /* Floating book button (mobile) */
-.fab { position: fixed; right: 16px; bottom: 16px; z-index: 40; display: none; }
+.fab { position: fixed; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 40; display: none; }
 @media (max-width: 760px) { .fab { display: inline-flex; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+.directions { display: grid; place-items: center; gap: 1rem; text-align: center; padding: 2rem; height: 100%;
+  background: radial-gradient(ellipse at 50% 100%, rgba(224,25,15,.2), transparent 60%), var(--panel); }
