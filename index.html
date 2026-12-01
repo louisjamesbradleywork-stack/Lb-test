@@ -63,7 +63,7 @@
         <a href="#about">About</a>
         <a href="#gallery">Gallery</a>
         <a href="#visit">Visit</a>
-        <a href="#book" class="btn btn--red btn--sm">Book now</a>
+        <a href="#book" class="btn btn--red btn--sm js-book">Book now</a>
       </nav>
     </div>
   </header>
@@ -77,7 +77,7 @@
         <p class="hero__tag">Cut <span>•</span> Groom <span>•</span> Style</p>
         <p class="hero__sub">A new barbershop for Maynooth. Sharp fades, clean lines and proper hot-towel shaves.</p>
         <div class="hero__cta">
-          <a href="#book" class="btn btn--red">Book your cut</a>
+          <a href="#book" class="btn btn--red js-book">Book your cut</a>
           <a href="#services" class="btn btn--ghost">See prices</a>
         </div>
         <p class="hero__status" id="open-status" aria-live="polite"></p>
@@ -138,11 +138,21 @@
         <header class="section__head">
           <p class="eyebrow">Book online</p>
           <h2>Grab a chair</h2>
-          <p class="muted">Pick a service and a time. You'll get a confirmation from the shop.</p>
+          <p class="muted" id="book-intro">Pick a service and a time. You'll get a confirmation from the shop.</p>
         </header>
 
-        <a class="btn btn--red book__external" id="external-booking" hidden target="_blank" rel="noopener">Book on our booking app</a>
+        <div class="fresha" id="fresha" hidden>
+          <a class="btn btn--red btn--block fresha__btn" id="fresha-link" target="_blank" rel="noopener">Book on Fresha</a>
+          <ul class="fresha__points">
+            <li>See every free slot live</li>
+            <li>Instant confirmation</li>
+            <li>Text reminder before your cut</li>
+          </ul>
+          <p class="muted fresha__note">Opens Fresha in a new tab. Free for customers, no app needed.</p>
+        </div>
 
+        <details class="fallback" id="fallback">
+          <summary id="fallback-summary">Can't find a time? Send us a request</summary>
         <form class="form" id="booking-form" novalidate>
           <div class="form__row">
             <label>Service
@@ -179,6 +189,7 @@
           <button type="submit" class="btn btn--red btn--block" id="submit-btn">Request booking</button>
           <p class="form__msg" id="form-msg" role="status" aria-live="polite"></p>
         </form>
+        </details>
       </div>
     </section>
 
@@ -209,7 +220,7 @@
     </div>
   </footer>
 
-  <a href="#book" class="fab btn btn--red" aria-label="Book now">Book</a>
+  <a href="#book" class="fab btn btn--red js-book" aria-label="Book now">Book</a>
 
   <script src="script.js" defer></script>
 </body>

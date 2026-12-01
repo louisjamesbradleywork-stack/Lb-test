@@ -12,12 +12,15 @@ const CONFIG = {
   address: ["Main Street", "Maynooth", "Co. Kildare, W23"],
   mapQuery: "Main Street, Maynooth, Co. Kildare, Ireland",
 
-  // Booking delivery, in order of preference:
-  // 1. bookingUrl  — link to Fresha / Booksy / Setmore page (live availability, reminders, deposits).
-  //                  If set, a "Book on our booking app" button is shown above the form.
-  // 2. formEndpoint — e.g. "https://formspree.io/f/xxxxxxx" (free). Requests land in the shop's inbox.
-  // 3. Otherwise the form opens WhatsApp (or email) with the booking pre-filled.
-  bookingUrl: "",
+  // Booking
+  // bookingUrl — the shop's Fresha booking link (Fresha dashboard → booking links).
+  //   When set, every "Book" button on the site goes straight to Fresha, and the
+  //   request form below becomes a backup ("Can't find a time?").
+  //   PLACEHOLDER: replace with the real link, e.g. "https://www.fresha.com/a/am-studios-maynooth-xxxx".
+  //   Set to "" to make the request form the main way to book again.
+  // formEndpoint — optional Formspree URL so backup requests land in the shop's inbox.
+  //   If empty, the form hands the request to WhatsApp (or email) pre-filled.
+  bookingUrl: "https://www.fresha.com/",
   formEndpoint: "",
 
   slotMinutes: 30,
@@ -85,11 +88,13 @@ function renderServices() {
       <div class="service__price">€${s.price}${s.note ? `<small>${esc(s.note)}</small>` : ""}</div>
       <p>${esc(s.desc)}</p>
       <div class="service__meta"><span>${s.mins} min</span>
-        <button class="service__book" data-i="${i}" type="button">Book this →</button></div>
+        ${CONFIG.bookingUrl
+          ? `<a class="service__book" href="${esc(CONFIG.bookingUrl)}" target="_blank" rel="noopener">Book on Fresha →</a>`
+          : `<button class="service__book" data-i="${i}" type="button">Book this →</button>`}</div>
     </article>`).join("");
 
   $("#services-list").addEventListener("click", (e) => {
-    const b = e.target.closest(".service__book");
+    const b = e.target.closest("button.service__book");
     if (!b) return;
     $("#f-service").value = b.dataset.i;
     $("#f-service").dispatchEvent(new Event("change"));
@@ -158,10 +163,21 @@ function setupBooking() {
   const svc = $("#f-service");
   const date = $("#f-date");
 
+  const fallback = $("#fallback");
   if (CONFIG.bookingUrl) {
-    const a = $("#external-booking");
-    a.href = CONFIG.bookingUrl;
-    a.hidden = false;
+    // Fresha is the main way to book: point every Book button at it.
+    document.querySelectorAll(".js-book").forEach((a) => {
+      a.href = CONFIG.bookingUrl;
+      a.target = "_blank";
+      a.rel = "noopener";
+    });
+    $("#fresha-link").href = CONFIG.bookingUrl;
+    $("#fresha").hidden = false;
+    $("#book-intro").textContent = "Book online in under a minute. Pick your barber, service and time on Fresha.";
+  } else {
+    // No Fresha link: the request form is the main booking route.
+    fallback.open = true;
+    $("#fallback-summary").hidden = true;
   }
 
   svc.innerHTML = `<option value="">Choose a service…</option>` +

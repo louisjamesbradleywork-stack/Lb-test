@@ -7,7 +7,7 @@ A static, mobile-first site with no build step: `index.html`, `styles.css`, `scr
 - **hours / closedDates**: opening hours (these drive the "Open now" badge and the booking times)
 - **services**: names, prices, durations
 - **gallery**: add photos to `assets/gallery/` and list them here
-- **Booking**: pick one
+- **Booking**: `bookingUrl` is set to a placeholder (fresha.com homepage). Replace it with the real Fresha link. Options:
   1. `bookingUrl`: a Fresha/Booksy link (recommended: live availability, SMS reminders, no-show deposits)
   2. `formEndpoint`: a free Formspree form URL, so requests arrive by email
   3. Leave both empty and requests open in WhatsApp, pre-filled
