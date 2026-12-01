@@ -6,8 +6,8 @@
   --line: #2a2a2e;
   --silver: #d9dbe0;
   --muted: #9a9ca3;
-  --red: #e0190f;
-  --red-2: #ff3b2e;
+  --red: #eb0203;
+  --red-2: #ff2a22;
   --radius: 14px;
   --display: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
   --body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -45,7 +45,7 @@ p { margin: 0 0 1em; }
   cursor: pointer; transition: transform .15s, background .15s, border-color .15s, box-shadow .15s;
 }
 .btn:hover { transform: translateY(-1px); }
-.btn--red { background: var(--red); color: #fff; box-shadow: 0 6px 24px -8px rgba(224,25,15,.7); }
+.btn--red { background: var(--red); color: #fff; box-shadow: 0 6px 24px -8px rgba(235,2,3,.7); }
 .btn--red:hover { background: var(--red-2); }
 .btn--ghost { border-color: #555; color: #fff; background: transparent; }
 .btn--ghost:hover { border-color: var(--silver); }
@@ -84,7 +84,7 @@ p { margin: 0 0 1em; }
 /* Hero */
 .hero { position: relative; overflow: hidden; padding: clamp(4rem, 12vw, 8rem) 0 clamp(4rem, 10vw, 7rem); text-align: center; }
 .hero__glow { position: absolute; left: 50%; top: 62%; width: 900px; height: 260px; transform: translate(-50%, -50%);
-  background: radial-gradient(ellipse at center, rgba(224,25,15,.35), transparent 65%); pointer-events: none; }
+  background: radial-gradient(ellipse at center, rgba(235,2,3,.35), transparent 65%); pointer-events: none; }
 .hero__inner { position: relative; }
 .hero__logo { width: min(560px, 92%); height: auto; margin: 0 auto 1rem; filter: drop-shadow(0 10px 30px rgba(0,0,0,.8)); }
 .hero__tag { font-family: var(--display); font-size: clamp(1.6rem, 5vw, 2.4rem); letter-spacing: .25em; color: #fff; margin-bottom: .6em; }
@@ -132,7 +132,7 @@ p { margin: 0 0 1em; }
 .gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
 .gallery figure:hover img { transform: scale(1.04); }
 .gallery .placeholder { display: grid; place-items: center; height: 100%; text-align: center; padding: 1rem;
-  background: radial-gradient(ellipse at 50% 120%, rgba(224,25,15,.25), transparent 60%), var(--panel); }
+  background: radial-gradient(ellipse at 50% 120%, rgba(235,2,3,.25), transparent 60%), var(--panel); }
 .gallery .placeholder img { width: 70%; height: auto; opacity: .55; }
 .gallery .placeholder span { font-size: .8rem; color: var(--muted); }
 
@@ -158,7 +158,7 @@ a.service__book { text-decoration: none; }
   width: 100%; background: #0a0a0b; color: #fff; border: 1px solid #333; border-radius: 10px;
   padding: .85em 1em; font: 400 1rem var(--body); color-scheme: dark;
 }
-.form input:focus, .form select:focus, .form textarea:focus { border-color: var(--red-2); outline: none; box-shadow: 0 0 0 3px rgba(224,25,15,.25); }
+.form input:focus, .form select:focus, .form textarea:focus { border-color: var(--red-2); outline: none; box-shadow: 0 0 0 3px rgba(235,2,3,.25); }
 .form .invalid { border-color: var(--red-2); }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .slots { border: 0; padding: 0; margin: 0; }
@@ -202,4 +202,4 @@ address { font-style: normal; font-size: 1.05rem; color: #fff; margin-bottom: 1r
 }
 
 .directions { display: grid; place-items: center; gap: 1rem; text-align: center; padding: 2rem; height: 100%;
-  background: radial-gradient(ellipse at 50% 100%, rgba(224,25,15,.2), transparent 60%), var(--panel); }
+  background: radial-gradient(ellipse at 50% 100%, rgba(235,2,3,.2), transparent 60%), var(--panel); }

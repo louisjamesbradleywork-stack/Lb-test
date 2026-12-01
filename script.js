@@ -109,7 +109,7 @@ function renderGallery() {
       `<figure><img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy"></figure>`).join("");
   } else {
     grid.innerHTML = Array.from({ length: 4 }, () =>
-      `<figure><div class="placeholder"><div><img src="assets/logo.svg" alt=""><span>Fresh cuts coming soon</span></div></div></figure>`).join("");
+      `<figure><div class="placeholder"><div><img src="assets/logo.png" alt=""><span>Fresh cuts coming soon</span></div></div></figure>`).join("");
   }
   $("#insta-link").href = `https://www.instagram.com/${CONFIG.instagram}/`;
   $("#insta-link").textContent = `Follow @${CONFIG.instagram}`;
