@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 160" role="img" aria-label="AM Studios">
+  <defs>
+    <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".45" stop-color="#b9bcc2"/>
+      <stop offset=".55" stop-color="#7d8188"/>
+      <stop offset="1" stop-color="#e6e7ea"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff4a3d"/>
+      <stop offset=".55" stop-color="#d4140b"/>
+      <stop offset="1" stop-color="#8e0a05"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ff2a1a" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#ff2a1a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- left razor bracket -->
+  <g fill="url(#chrome)">
+    <path d="M62 36 l10 8 -34 36 34 36 -10 8 -42 -44z"/>
+  </g>
+  <!-- right razor bracket -->
+  <g fill="url(#chrome)">
+    <path d="M338 36 l-10 8 34 36 -34 36 10 8 42 -44z"/>
+  </g>
+  <!-- AM -->
+  <text x="200" y="100" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="92" letter-spacing="-4">
+    <tspan fill="url(#chrome)">A</tspan><tspan fill="url(#red)">M</tspan>
+  </text>
+  <!-- STUDIOS -->
+  <text x="200" y="132" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="28" letter-spacing="7" fill="url(#chrome)">STUDIOS</text>
+  <!-- red light line -->
+  <ellipse cx="200" cy="142" rx="120" ry="5" fill="url(#glow)"/>
+  <rect x="90" y="141" width="220" height="1.5" fill="#ff3b2e"/>
+</svg>
